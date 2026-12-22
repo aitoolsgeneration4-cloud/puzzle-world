@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fredoka', 'Nunito', 'SF Pro Rounded', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', 'Fredoka', ui-rounded, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: linear-gradient(180deg, #E8F3FF 0%, #F5F3FF 52%, #FFF9EB 100%);
+    background-attachment: fixed;
+    color: #1E293B;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D cartoon button & card shadows */
+.btn-3d {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+.btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.card-3d {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-3d:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.84); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  68% { transform: translateX(-4px); }
+  88% { transform: translateX(4px); }
+}
+.animate-shake {
+  animation: shakeX 320ms ease-in-out;
+}
+
+@keyframes starBounce {
+  0% { transform: scale(0) rotate(-35deg); opacity: 0; }
+  65% { transform: scale(1.22) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-star-bounce {
+  animation: starBounce 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pop-in,
+  .animate-shake,
+  .animate-star-bounce,
+  .card-3d,
+  .btn-3d {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.14);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.55);
+}

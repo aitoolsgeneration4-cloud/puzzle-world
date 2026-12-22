@@ -1,0 +1,6 @@
+{
+  "name": "Puzzle World",
+  "description": "A colorful, offline-ready hub of 15 playable cartoon puzzle games for kids and adults with difficulty levels, progress saving, stars, and sound effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
